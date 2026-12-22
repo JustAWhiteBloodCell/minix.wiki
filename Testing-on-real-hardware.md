@@ -64,19 +64,19 @@ firmware turns it on when power comes back, and a TP-Link Kasa smart
 plug gives it power. A JetKVM network KVM holds `ipxe.usb` as a virtual
 USB disk and shows the screen when a boot fails.
 
-These screens are from a QEMU virtual machine that starts the same
-netboot files (`-drive file=ipxe.usb -device e1000`). The NUC shows the
-same screens.
-
-The iPXE menu. After 5 seconds iPXE starts GRUB from the host:
+The iPXE menu (from a QEMU virtual machine that starts the same netboot
+files with `-drive file=ipxe.usb -device e1000`; the NUC shows the same
+menu). After 5 seconds iPXE starts GRUB from the host:
 
 ![iPXE menu](images/real-hardware/1-ipxe-menu.png)
 
-The GRUB menu of the netboot files. The default entry uses all CPUs:
+The GRUB menu on the NUC, seen through the JetKVM. The default entry
+uses all CPUs:
 
-![GRUB menu](images/real-hardware/2-grub-menu.png)
+![GRUB menu on the NUC](images/real-hardware/nuc-grub-menu.png)
 
-The end of the boot. sshd starts, and the host can log in:
+The end of the boot (virtual machine). sshd starts, and the host can
+log in:
 
 ![Boot to the login prompt](images/real-hardware/3-boot-login.png)
 
@@ -102,6 +102,19 @@ vfsbench: lseek n=8 13.97 us/call wall 2.793 s
 vfsbench: fstat n=1 8.70 us/call wall 1.741 s
 vfsbench: fstat n=8 62.44 us/call wall 12.488 s
 ```
+
+X also runs from the RAM disk. Make the image with
+`--x11 --sets "minix-base xbase xetc xserver"`, and put the fonts of
+`/usr/X11R7/lib/X11/fonts/misc` into the overlay: with the set `xfont`
+the RAM disk (810 MB) is too large for the NUC. Then `startx` on the
+console of the NUC:
+
+![X on the NUC](images/real-hardware/nuc-x11.png)
+
+If the RAM disk is too large for the memory of the computer below
+4 GB, GRUB stops with this message:
+
+![GRUB: out of memory](images/real-hardware/nuc-err-out-of-memory.png)
 
 Four of the failures come from the test set-up (no disk, no DNS server,
 no `vnconfig` in `minix-base`, a static program), and three occur only
