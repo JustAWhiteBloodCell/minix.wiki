@@ -1,4 +1,3 @@
-# Testing MINIX-CS on a real computer without touching it
 
 With this method, a person does not have to be at the computer. The host
 builds MINIX-CS, starts the computer over the network, and tests it over
